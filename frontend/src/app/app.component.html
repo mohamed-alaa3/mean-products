@@ -1,0 +1,34 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h1>Products</h1>
+      <p class="kicker">View products from the database — no add-ons or login required</p>
+    </div>
+  </div>
+
+  <div *ngIf="products?.length; else empty">
+    <div class="grid">
+      <div class="card" *ngFor="let p of products">
+        <div class="thumb">{{ p.name.charAt(0) }}</div>
+
+        <div class="content">
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description }}</p>
+
+          <div class="row">
+            <div class="price">${{ p.price }}</div>
+            <div class="kicker">ID: {{ p._id | slice:0:6 }}</div>
+          </div>
+        </div>
+
+        <div class="badge">New</div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">
+      لا توجد منتجات الآن — افتح `http://localhost:3000/api/add-sample-products` لإضافتها.
+    </div>
+  </ng-template>
+</div>
